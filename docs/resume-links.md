@@ -152,3 +152,4 @@ letter points at.
 | 2026-12-03 | Web Developer - AI-Assisted Builds with Claude Code, Middle (middlernd.com) (onlinejobs.ph) | `/r/middle-d2f27c68.pdf` | `Kim_Julongbayan_Resume_Middle.pdf` |
 | 2026-12-03 | AI Solutions Builder (Chatbots, AI Agents & Automations), Nu Dawn eCommerce (onlinejobs.ph, part time) | `/r/nudawn-bad8bb4c.pdf` | `Kim_Julongbayan_Resume_NuDawn.pdf` |
 | 2026-12-03 | AI Solutions Builder (Chatbots, AI Agents & Automations), Nu Dawn eCommerce (onlinejobs.ph, part time) | `/r/nudawn-d6cbd5c5.pdf` | `Kim_Julongbayan_Resume_NuDawn.pdf` |
+| 2026-12-03 | AI Solutions Builder (Chatbots, AI Agents & Automations), Nu Dawn eCommerce (onlinejobs.ph, part time) | `/r/nudawn-ee7e5cef.pdf` | `Kim_Julongbayan_Resume_NuDawn.pdf` |
