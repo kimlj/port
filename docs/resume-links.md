@@ -149,3 +149,4 @@ letter points at.
 | 2026-11-27 | Technical Customer Support Specialist (AI SaaS Platform), unnamed AI voice automation company (onlinejobs.ph) | `/r/voiceaisupport-217bdecd.pdf` | `Kim_Julongbayan_Resume_VoiceAISupport.pdf` |
 | 2026-11-27 | Software Developer (Visual Basic & Microsoft Access), unnamed employer (onlinejobs.ph) | `/r/vbaccessdev-09b58da7.pdf` | `Kim_Julongbayan_Resume_VBAccessDev.pdf` |
 | 2026-12-03 | Motion Web Developer / Claude Code, Codex & Technical SEO, Loomelic Media (onlinejobs.ph) | `/r/loomelic-e76e5140.pdf` | `Kim_Julongbayan_Resume_Loomelic.pdf` |
+| 2026-12-03 | Web Developer - AI-Assisted Builds with Claude Code, Middle (middlernd.com) (onlinejobs.ph) | `/r/middle-d2f27c68.pdf` | `Kim_Julongbayan_Resume_Middle.pdf` |
