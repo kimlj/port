@@ -150,3 +150,4 @@ letter points at.
 | 2026-11-27 | Software Developer (Visual Basic & Microsoft Access), unnamed employer (onlinejobs.ph) | `/r/vbaccessdev-09b58da7.pdf` | `Kim_Julongbayan_Resume_VBAccessDev.pdf` |
 | 2026-12-03 | Motion Web Developer / Claude Code, Codex & Technical SEO, Loomelic Media (onlinejobs.ph) | `/r/loomelic-e76e5140.pdf` | `Kim_Julongbayan_Resume_Loomelic.pdf` |
 | 2026-12-03 | Web Developer - AI-Assisted Builds with Claude Code, Middle (middlernd.com) (onlinejobs.ph) | `/r/middle-d2f27c68.pdf` | `Kim_Julongbayan_Resume_Middle.pdf` |
+| 2026-12-03 | AI Solutions Builder (Chatbots, AI Agents & Automations), Nu Dawn eCommerce (onlinejobs.ph, part time) | `/r/nudawn-bad8bb4c.pdf` | `Kim_Julongbayan_Resume_NuDawn.pdf` |
