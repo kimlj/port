@@ -155,3 +155,4 @@ letter points at.
 | 2026-12-03 | AI Solutions Builder (Chatbots, AI Agents & Automations), Nu Dawn eCommerce (onlinejobs.ph, part time) | `/r/nudawn-ee7e5cef.pdf` | `Kim_Julongbayan_Resume_NuDawn.pdf` |
 | 2026-12-05 | AI Automation & Operations Specialist, Australian allied health clinic (onlinejobs.ph) | `/r/alliedhealthclinicau-afd86ede.pdf` | `Kim_Julongbayan_Resume_AlliedHealthClinicAU.pdf` |
 | 2026-12-07 | AI & Business Growth Specialist, Yarnell Crawford (onlinejobs.ph, Google Form) | `/r/yarnellcrawford-4e889b9d.pdf` | `Kim_Julongbayan_Resume_YarnellCrawford.pdf` |
+| 2026-12-07 | AI Research Analyst, Real Estate and Investment Intelligence, Billionaires Row NYC (onlinejobs.ph) | `/r/brnyc-ab3dcbc3.pdf` | `Kim_Julongbayan_Resume_BRNYC.pdf` |
