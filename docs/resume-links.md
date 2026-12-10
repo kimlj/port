@@ -157,3 +157,4 @@ letter points at.
 | 2026-12-07 | AI & Business Growth Specialist, Yarnell Crawford (onlinejobs.ph, Google Form) | `/r/yarnellcrawford-4e889b9d.pdf` | `Kim_Julongbayan_Resume_YarnellCrawford.pdf` |
 | 2026-12-07 | AI Research Analyst, Real Estate and Investment Intelligence, Billionaires Row NYC (onlinejobs.ph) | `/r/brnyc-ab3dcbc3.pdf` | `Kim_Julongbayan_Resume_BRNYC.pdf` |
 | 2026-12-10 | Full-Stack Developer, Node.js / React / AWS (Existing Project), Prajjwal Borse (onlinejobs.ph) | `/r/prajjwalborse-03e7294e.pdf` | `Kim_Julongbayan_Resume_PrajjwalBorse.pdf` |
+| 2026-12-10 | IT Support and Application Development VA (Application Developer), unnamed NYC nursing-home security guard company, $8/hr full time (onlinejobs.ph) | `/r/securityguardapp-1a1d5740.pdf` | `Kim_Julongbayan_Resume_SecurityGuardApp.pdf` |
