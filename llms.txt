@@ -13,5 +13,6 @@
 
 - [WordWarz](https://www.wordwarz.io/): a real-time multiplayer word game, live on the App Store and Google Play, with an entropy-based AI bot engine and ELO matchmaking
 - [MDS Pro Solutions](https://www.mdsprosolutions.com/): the internal system a US healthcare company runs its payroll and billing on, used every workday by its nursing team; Kim is its sole developer
+- [Cockpit](https://www.kimlj.dev/cockpit): his control plane for AI agents, not public yet: goals planned into agent teams, model routing with fallback, independent review and owner approval. The link is a short film
 - [RecodeAI](https://recode.kimlj.dev): an AI website redesigner that crawls a site, reads its brand with Claude, and deploys a redesign to a live URL
 - Jobsift: a self-hosted Python job pipeline that reads job boards' APIs and alert emails, extracts listings with an LLM and scores them against a resume

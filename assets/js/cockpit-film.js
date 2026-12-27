@@ -26,8 +26,8 @@
  * 2026-11-09. Their labels, layout and bot sprites follow the Agents page
  * source (agents.jsx, agent-teams.jsx, goal-workspace.jsx, agent-crew.jsx).
  * The teams, their step order, send-backs, pauses and release steps, the
- * agents' ids, roles and output files, and the counts of 11 teams and 38
- * agents (18 built in, 20 custom) are read from ~/.dsh/cockpit on that day.
+ * agents' ids, roles and output files, and the counts of 10 teams and 34
+ * agents (18 built in, 16 custom) are as of 2026-12-27.
  * The goal itself, the run's states, timings, the QA finding and the other
  * metric tiles are illustrative.
  */
@@ -816,8 +816,8 @@
     var page = sized(el('div', 'n pn apage', null, rig), 1060, 640);
     page.innerHTML = '<div class="ap-head"><div><h3>Agents</h3><div class="sub">Orchestrate your agents, teams and goals in one place.</div></div>' +
       '<span class="ap-acts"><span class="btn ghost">Create agent</span><span class="btn go">' + I.spark + 'Run a goal</span></span></div>' +
-      '<div class="ap-tabs"><span class="on">Overview</span><span>Goals</span><span>Runs</span><span>Teams <em>11</em></span><span>Agents <em>38</em></span></div>' +
-      '<div class="ap-ghost">' + tiles([0, 0, 2, 0, 11, 38]) + '<div class="ap-cols"><div></div><div></div><div></div></div></div>';
+      '<div class="ap-tabs"><span class="on">Overview</span><span>Goals</span><span>Runs</span><span>Teams <em>10</em></span><span>Agents <em>34</em></span></div>' +
+      '<div class="ap-ghost">' + tiles([0, 0, 2, 0, 10, 34]) + '<div class="ap-cols"><div></div><div></div><div></div></div></div>';
     var goBtn = page.querySelector('.go');
 
     var comp = sized(el('div', 'n pn compo', null, rig), 640);
@@ -902,7 +902,7 @@
   /* 7 · Teams ------------------------------------------------------------ */
   scene('teams', 'Teams', 3, 0.1, 0.2, function (s) {
     var rig = el('div', 'n', null, s.s3);
-    /* Six of the eleven saved teams, in their saved order. Kinds and hues
+    /* Six of the ten saved teams, in their saved order. Kinds and hues
        follow Cockpit's team-theme.js. */
     var TEAMS = [
       ['Feature Squad', 'Coding', 'builder', 220, [['Feature Planner'], ['Builder'], ['Test Engineer'], ['Independent Reviewer', '', 'pauses'], ['Git Publisher', 'upload'], ['Deploy Watcher', 'cloud']], 'push + deploy check'],
@@ -933,7 +933,7 @@
     /* Feature Squad runs: [working from, done from] per step; the reviewer
        pauses for approval before Git Publisher pushes. */
     var RUN = [[2.55, 2.95], [2.95, 3.4], [3.4, 3.8], [3.8, 4.85], [4.9, 5.3], [5.35, 5.8]];
-    var cap = makeCap(s.s2, { n: '05', k: 'Teams', color: '#a78bfa', pos: 'tl', h: 'Teams that|*hand off.*', b: 'Eleven so far. Agents run in order from one Start, each writing a file for the next. A reviewer can send work back, and the last steps push it and check the deploy.' });
+    var cap = makeCap(s.s2, { n: '05', k: 'Teams', color: '#a78bfa', pos: 'tl', h: 'Teams that|*hand off.*', b: 'Ten so far. Agents run in order from one Start, each writing a file for the next. A reviewer can send work back, and the last steps push it and check the deploy.' });
     return function (u) {
       var spin = 2.4 * (1 - eio(P(u, -0.2, 2.3))), lift = eo5(P(u, 2.2, 2.9)) * (1 - eio(P(u, 6.0, 6.6))), out = eio(P(u, 6.4, 7.1));
       rig.style.transform = 'translate3d(80px,' + (150 - lift * 40).toFixed(1) + 'px,' + (-220 + lift * 120).toFixed(1) + 'px) rotateX(' + (4 + out * 12).toFixed(2) + 'deg)';
@@ -1069,7 +1069,7 @@
 
       // Metrics count up, then follow the run.
       var cu = eo(P(u, 0.3, 1.4));
-      var vals = [Math.round(cu * 1) * (finished ? 0 : runningN ? 1 : 0), waiting ? 1 : 0, Math.round(cu * 2) + (finished ? 1 : 0), finished ? 0 : Math.round(cu * 1), Math.round(cu * 11), Math.round(cu * 38)];
+      var vals = [Math.round(cu * 1) * (finished ? 0 : runningN ? 1 : 0), waiting ? 1 : 0, Math.round(cu * 2) + (finished ? 1 : 0), finished ? 0 : Math.round(cu * 1), Math.round(cu * 10), Math.round(cu * 34)];
       for (var k = 0; k < 6; k++) setText(mnums[k], String(vals[k]));
       mtiles[1].className = 'mt pn' + (waiting ? ' alert' : '');
 

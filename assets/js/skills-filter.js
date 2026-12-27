@@ -29,17 +29,16 @@
   var NAMES = {
     ww: 'WordWarz.io',
     mds: 'MDS Pro',
+    cpt: 'Cockpit',
     rcd: 'RecodeAI',
-    jm: 'AI Job Matcher',
     jew: 'Jobsift',
-    csn: 'Casinore.io',
     pipe: 'AI pipelines',
     site: 'this page',
     /* Work whose repository is private. Last, because it has no card above to
        check it against: the provenance exists and can be shown on request. */
     priv: 'Private repos'
   };
-  var ORDER = ['ww', 'mds', 'rcd', 'jm', 'jew', 'csn', 'pipe', 'site', 'priv'];
+  var ORDER = ['ww', 'mds', 'cpt', 'rcd', 'jew', 'pipe', 'site', 'priv'];
 
   /* Only offer a chip for work the list actually mentions — a filter that can
      return nothing is a filter that shouldn't have been offered. */

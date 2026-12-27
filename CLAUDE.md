@@ -162,18 +162,18 @@ is private (DailyLoad, Cadenz, Couchproof), written "— private repo" and filte
 under a *Private repos* chip. The provenance exists and can be opened on a screen
 share; what stays off the list is a technology no repository shows at all. Before
 11 Sep 2026 these sat under Also familiar, which undersold them: React Native,
-Expo, Zustand, Prisma, Playwright, Vitest, Solana and GitHub Actions were all in
+Expo, Zustand, Prisma, Playwright, Vitest and GitHub Actions were all in
 real repos while the page called them unshown. `jobsift --index-repos` now flags
 any Also-familiar entry that a counted repo depends on.
 
 The list runs three columns and is deliberately tight: it is a reference table,
-and a reference table you have to scroll is a worse one. All 31 rows, the chips
+and a reference table you have to scroll is a worse one. All 30 rows, the chips
 and the familiar block fit one screen together.
 
 **The group sizes are load-bearing.** A column cannot split a group — each
 heading stays with its own rows — so the column heights are decided entirely by
 how big the groups are and what order they come in, and the browser cannot fix a
-bad split. Six groups of 3/7/4/6/6/5 land one pair per column, 10/10/11 rows:
+bad split. Six groups of 3/7/4/7/5/4 land one pair per column, 10/11/9 rows:
 Languages + Interface, Runtime & testing + Models & pipelines, Data & services +
 Delivery. Merging two
 groups or moving a row between them will silently unbalance the columns, which is
@@ -544,7 +544,8 @@ reference 404s loudly; a year of the wrong picture is silent.
 
 `assets/ai-showcase/` holds the Avatar pipeline walkthrough's images: 60
 numbered avatars, a `comfyui-workflow.webp` screenshot, and the `batch`,
-`fashion`, `ipadapter` and `comparisons` sets. The hero film reads the 60
+`fashion`, `ipadapter` and `comparisons` sets (`fashion` is no longer on the
+page). The hero film reads the 60
 through `assets/avatar-sprite-60.webp` (see The hero film).
 
 ## Performance verification

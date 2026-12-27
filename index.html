@@ -451,7 +451,7 @@ section { padding: 6rem 5vw; position: relative; overflow: hidden; }
 .work { display: block; }
 
 .work-index {
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid var(--border); margin-bottom: 1.25rem;
 }
 .work-row {
@@ -597,7 +597,7 @@ section { padding: 6rem 5vw; position: relative; overflow: hidden; }
      It was briefly a horizontal scroller. That was wrong twice over: .work-row
      carries width:100%, so in a flex row every row took the full container and
      exactly one was ever visible, and with the scrollbar hidden there was
-     nothing to say the other five existed. Wrapping needs no affordance. */
+     nothing to say the others existed. Wrapping needs no affordance. */
   .work-index {
     display: grid; grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--border); margin-bottom: 1.5rem;
@@ -609,7 +609,7 @@ section { padding: 6rem 5vw; position: relative; overflow: hidden; }
     border-bottom: 1px solid var(--border);
   }
   /* the last row of the grid closes on the container's own rule instead */
-  .work-index .work-row:nth-last-child(-n+3) { border-bottom: 0; }
+  .work-index .work-row:nth-last-child(-n+2) { border-bottom: 0; }
   .work-index { border-bottom: 1px solid var(--border); }
   .work-name { font-size: 0.92rem; white-space: normal; line-height: 1.25; }
   .work-meta { margin-top: auto; padding-top: 0.35rem; }
@@ -2081,6 +2081,38 @@ footer .footer-accent { color: var(--accent); }
         </a>
       </div>
     </div>
+    <div class="work-item" data-name="Cockpit" data-class="Agent Orchestration" data-fig="34" data-figlabel="agents">
+      <div class="project-stuck">
+        <a href="/cockpit" target="_blank" class="project-card reveal spotlight-card">
+          <div class="project-info">
+            <span class="project-tag">Agent Orchestration</span>
+            <div class="project-head">
+              <h3>Cockpit</h3>
+              <span class="project-status">In daily use &middot; <b>Not public yet</b></span>
+            </div>
+            <p class="project-role">The control plane I build with. I describe a goal, it proposes a team of AI agents to do the work, and nothing starts until I approve the plan. It extends DeepSeek Harness, DeepSeek's open-source agent runtime.</p>
+            <ul class="project-points">
+              <li><strong>Delegation</strong>: a planner picks the agents, their order and the points where the work stops for me.</li>
+              <li><strong>Model routing</strong>: each agent runs on an assigned model. When Claude hits its usage limit mid-job, the work moves to Codex, then DeepSeek.</li>
+              <li><strong>Checks a model can't talk its way past</strong>: plain code confirms each agent's file is there and complete, then a separate agent reviews the work.</li>
+              <li><strong>Limits per agent</strong>: a time limit and the paths it may change. A file outside them fails the run.</li>
+            </ul>
+            <div class="project-metrics is-three">
+              <div><div class="project-metric-num">34</div><div class="project-metric-label">Agents<br>18 built in, 16 custom</div></div>
+              <div><div class="project-metric-num">10</div><div class="project-metric-label">Saved teams<br>coding, SEO, writing</div></div>
+              <div><div class="project-metric-num">4</div><div class="project-metric-label">Coding CLIs<br>side by side</div></div>
+            </div>
+            <p class="project-metrics-note">As of Dec 2026. It runs on my machine, so the link is a two-minute film. I'm happy to give a live walkthrough.</p>
+            <div class="project-tech"><span class="hl">Agent Orchestration</span><span class="hl">Claude Code</span><span class="hl">Codex</span><span>DeepSeek</span><span class="hl">MCP</span><span>Node.js</span><span>React</span></div>
+            <div class="project-link">Watch the film <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          </div>
+          <div class="project-visual">
+            <div class="project-visual-bg pv-2"></div>
+            <img src="assets/cockpit-teams.webp" alt="Cockpit's Teams view: a saved team of agents listed step by step, from planner to deploy check" class="project-visual-img" loading="lazy" width="1440" height="1000">
+          </div>
+        </a>
+      </div>
+    </div>
     <div class="work-item" data-name="RecodeAI" data-class="AI &amp; Automation" data-fig="SSE" data-figlabel="live stream">
       <div class="project-stuck">
         <a href="https://recode.kimlj.dev" target="_blank" class="project-card reveal spotlight-card">
@@ -2100,27 +2132,6 @@ footer .footer-accent { color: var(--accent); }
         </a>
       </div>
     </div>
-    <div class="work-item" data-name="AI Job Matcher" data-class="AI &amp; Automation" data-fig="MV3" data-figlabel="extension">
-      <div class="project-stuck">
-        <div class="project-card reveal spotlight-card">
-          <div class="project-info">
-            <span class="project-tag">AI &amp; Automation</span>
-            <div class="project-head">
-              <h3>AI Job Matcher</h3>
-              <span class="project-status">In Development</span>
-            </div>
-            <p>A web extension that scrapes job listings, parses structured data, and matches roles using resume-aware LLM analysis. Generates personalized cold emails with tone control via OpenAI API. Full automation pipeline: scrape → parse → match → generate → review.</p>
-            <div class="project-tech"><span>Web Extension</span><span class="hl">OpenAI API</span><span class="hl">LLM</span><span class="hl">Automation</span></div>
-          </div>
-          <div class="project-visual">
-            <div class="project-visual-bg pv-5"></div>
-            <video class="project-visual-img" loop muted playsinline preload="none">
-              <source data-src="assets/jobmatch-demo.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="work-item" data-name="Jobsift" data-class="AI &amp; Automation" data-fig="24/7" data-figlabel="unattended">
       <div class="project-stuck">
         <div class="project-card reveal spotlight-card">
@@ -2133,32 +2144,6 @@ footer .footer-accent { color: var(--accent); }
           <div class="project-visual">
             <div class="project-visual-bg pv-6"></div>
             <img src="assets/jobsift-pipeline.webp" alt="Jobsift pipeline diagram: sources, LLM extract, hard filters, score, outputs" class="project-visual-img is-diagram" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="work-item" data-name="Casinore.io" data-class="Blockchain" data-fig="Web3" data-figlabel="wallet auth">
-      <div class="project-stuck">
-        <!-- No href: the site is down for maintenance, and a card that still
-             opened casinore.io would send the reader to a dead page. The badge
-             and the CTA both say so; the CTA keeps its slot so the card does
-             not change height against the others in the stage. -->
-        <div class="project-card reveal spotlight-card">
-          <div class="project-info">
-            <span class="project-tag">Blockchain &amp; Web3</span>
-            <div class="project-head">
-              <h3>Casinore.io</h3>
-              <span class="project-status">Under Maintenance</span>
-            </div>
-            <p class="project-origin">A hobby experiment — I wanted to explore Web3 by tinkering with open-source blockchain code and see how far I could push it.</p>
-            <p>A decentralized, fully secure blockchain platform built with Privy for seamless wallet authentication. Features trustless architecture, on-chain transactions, and a robust security-first approach to Web3 gaming.</p>
-            <p>Full stack across 1,072 commits: a React and Vite front end on Privy wallet auth, the Solana wallet adapter and <span class="hl-inline">@solana/web3.js</span>, over an Express and WebSocket backend that verifies Privy tokens server-side against SQLite. Alongside it a headless TypeScript bot for the same protocol, picking squares by expected value and ROI across four named strategies, stopping after a set loss streak and under configurable risk limits, Dockerised with a restart policy for 24/7 operation on a VPS.</p>
-            <div class="project-tech"><span class="hl">Blockchain</span><span class="hl">Privy</span><span class="hl">Solana</span><span>web3.js</span><span>Wallet Adapter</span><span>Web3</span><span>Node.js</span><span>TypeScript</span><span>Docker</span><span>Decentralized</span></div>
-            <div class="project-link is-inactive">Under maintenance</div>
-          </div>
-          <div class="project-visual">
-            <div class="project-visual-bg pv-2"></div>
-            <img src="assets/casinore-preview.webp" alt="Casinore.io platform screenshot" class="project-visual-img" loading="lazy">
           </div>
         </div>
       </div>
@@ -2256,7 +2241,42 @@ footer .footer-accent { color: var(--accent); }
        is the readable place for them. -->
   <div class="ai-tabs reveal" role="group" aria-label="AI systems"></div>
 
-  <div class="ai-tab-content active" data-tab="site-assistant"
+  <div class="ai-tab-content active" data-tab="agent-teams"
+       data-name="Agent teams" data-model="Claude &middot; Codex &middot; DeepSeek" data-guard="Nothing runs until I approve"
+       data-bar="Cockpit &middot; run a goal">
+    <p class="ev-lede reveal">I describe an outcome in plain English. A planner reads the project and proposes which agents should run, in what order, and where the work stops for me. Each agent hands the next one a file, so I can open any step and see what it was given and what it did.</p>
+    <div class="ev-split">
+      <div class="ev-log" data-log="goal"></div>
+      <ul class="ev-rules">
+        <li><strong>The plan is approved, not improvised.</strong> The order is proposed once. No model picks the next agent while the work is running.</li>
+        <li><strong>Code checks each handoff.</strong> A missing file or section fails the step, whatever the agent says about it.</li>
+        <li><strong>Work moves when a model runs out.</strong> Twice in November, Claude hit its usage limit during research and Codex finished the job. The run log names who did what.</li>
+        <li><strong>Sending work back has a cap.</strong> After the last allowed round it stops and waits for me.</li>
+        <li><strong>Nothing is pushed without me.</strong> The push step commits only the files that run changed, and never forces.</li>
+      </ul>
+    </div>
+    <a class="ev-link" href="/cockpit" target="_blank" rel="noopener">Watch the Cockpit film
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="ai-tab-content" data-tab="blog-team"
+       data-name="Blog team" data-model="Claude &middot; Codex" data-guard="Claims checked against saved sources"
+       data-bar="Cockpit &middot; blog publishing team">
+    <p class="ev-lede reveal">Four agents take a topic to a finished post: a researcher, a writer, an editor and a publisher. The editor checks the draft against the sources the researcher saved, rather than taking the writer's word for it.</p>
+    <div class="ev-split">
+      <div class="ev-log" data-log="blog"></div>
+      <ul class="ev-rules">
+        <li><strong>No source, no claim.</strong> Statistics, quotes and customer stories can't be made up. What the sources don't cover gets listed as a gap.</li>
+        <li><strong>Edited to read like a person wrote it.</strong> Every content agent gets the same writing rules: one idea per post, no staged openers, no recap endings, no stock AI phrases.</li>
+        <li><strong>The editor can refuse.</strong> A draft with unsupported claims or filler goes back to the writer with specific notes, twice at most.</li>
+        <li><strong>A pass is not a publish.</strong> I approve the release before anything goes live.</li>
+      </ul>
+    </div>
+    <a class="ev-link" href="https://www.wordwarz.io/playbook/wordwarz-by-the-numbers" target="_blank" rel="noopener">Read a post the team made
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="ai-tab-content" data-tab="site-assistant"
        data-name="MDS Pro site assistant" data-model="Claude API" data-guard="No tools, no database"
        data-bar="mdsprosolutions.com &middot; site assistant">
     <p class="ev-lede reveal">A public assistant that answers about the company and the remote nurse role from a fixed knowledge file. It has no tools and no database, so there is nothing for it to invent from &mdash; and when a question falls outside what it was given, it offers to send it to the team rather than guessing.</p>
@@ -2296,13 +2316,6 @@ footer .footer-accent { color: var(--accent); }
     <div class="ev-log" data-log="recodeai"></div>
     <a class="ev-link" href="https://recode.kimlj.dev" target="_blank" rel="noopener">See it run
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-  </div>
-
-  <div class="ai-tab-content" data-tab="job-matcher"
-       data-name="AI Job Matcher" data-model="OpenAI API" data-guard="Resume as the ground truth"
-       data-bar="browser extension &middot; listing run">
-    <p class="ev-lede reveal">A browser extension that reads a job listing off the page, structures it, and scores the role against the resume rather than against a keyword list &mdash; then drafts a cold email with the tone under control.</p>
-    <div class="ev-log" data-log="matcher"></div>
   </div>
 
   <div class="ai-tab-content" data-tab="email-watcher"
@@ -2837,73 +2850,6 @@ footer .footer-accent { color: var(--accent); }
   </div>
   </div><!-- /style-transfer tab -->
 
-  <div class="ai-tab-content ev-compact" data-tab="fashion"
-       data-name="Fashion generation" data-model="ControlNet" data-guard="Depth map locks the pose"
-       data-bar="showcase &middot; mannequin to product shots">
-  <p class="ai-showcase-intro reveal">Using <code>ControlNet Depth</code> to preserve a mannequin's pose and body structure, then generating photorealistic clothing variations and tattoo removal from text prompts.</p>
-
-  <!-- Clothing generation: what it is on the left, the mannequin it started from
-       above the outfits it produced in a column of its own on the right. -->
-  <div class="ev-figure reveal">
-    <div class="ev-figure-note">
-      <div class="showcase-header">
-        <span class="showcase-step">Clothing Generation</span>
-        <h3>Mannequin to Product Shots</h3>
-        <p class="showcase-caption">A blank mannequin serves as the base pose. ControlNet extracts the depth map to lock the silhouette, while the model generates different outfits from text prompts with dynamic ControlNet strength per clothing type.</p>
-      </div>
-      <div class="ipadapter-tech">
-        <div class="ipadapter-tech-item">
-          <code>RealVisXL V5.0 Lightning</code>
-          <span>Base model</span>
-        </div>
-        <div class="ipadapter-tech-item">
-          <code>ControlNet Depth SDXL</code>
-          <span>Pose preservation</span>
-        </div>
-        <div class="ipadapter-tech-item">
-          <code>Depth Anything V2</code>
-          <span>Depth preprocessor</span>
-        </div>
-        <div class="ipadapter-tech-item">
-          <code>DPM++ SDE Karras</code>
-          <span>Sampler</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="fashion-demo">
-      <div class="fashion-source">
-        <span class="prompt-label">Base Mannequin</span>
-        <img data-src="assets/ai-showcase/fashion/mannequin-base.webp" alt="Base mannequin with white t-shirt" loading="lazy" width="533" height="800"><noscript><img src="assets/ai-showcase/fashion/mannequin-base.webp" alt="Base mannequin with white t-shirt" loading="lazy"></noscript>
-      </div>
-      <div class="ipadapter-arrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
-      </div>
-      <div class="fashion-outputs">
-        <span class="prompt-label">Generated Outfits</span>
-        <div class="fashion-grid">
-          <div class="fashion-cell">
-            <img data-src="assets/ai-showcase/fashion/leather-jacket.webp" alt="Leather jacket" loading="lazy" width="800" height="800"><noscript><img src="assets/ai-showcase/fashion/leather-jacket.webp" alt="Leather jacket" loading="lazy"></noscript>
-            <span>Leather Jacket</span>
-          </div>
-          <div class="fashion-cell">
-            <img data-src="assets/ai-showcase/fashion/overcoat.webp" alt="Overcoat" loading="lazy" width="800" height="800"><noscript><img src="assets/ai-showcase/fashion/overcoat.webp" alt="Overcoat" loading="lazy"></noscript>
-            <span>Overcoat</span>
-          </div>
-          <div class="fashion-cell">
-            <img data-src="assets/ai-showcase/fashion/trench-coat.webp" alt="Trench coat" loading="lazy" width="800" height="800"><noscript><img src="assets/ai-showcase/fashion/trench-coat.webp" alt="Trench coat" loading="lazy"></noscript>
-            <span>Trench Coat</span>
-          </div>
-          <div class="fashion-cell">
-            <img data-src="assets/ai-showcase/fashion/dress-shirt.webp" alt="Dress shirt" loading="lazy" width="800" height="800"><noscript><img src="assets/ai-showcase/fashion/dress-shirt.webp" alt="Dress shirt" loading="lazy"></noscript>
-            <span>Dress Shirt</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div><!-- /fashion tab -->
-
 </section>
 
 <div class="mid-cta mid-cta--soft reveal">
@@ -2920,18 +2866,18 @@ footer .footer-accent { color: var(--accent); }
     <div class="skill-group reveal">
       <div class="skill-group-title">Languages</div>
       <div class="skill-row" data-projs="mds rcd"><span class="skill-name">TypeScript</span><span class="skill-where"><span data-proj="mds">MDS Pro</span><span data-proj="rcd">RecodeAI</span></span></div>
-      <div class="skill-row" data-projs="csn mds site ww"><span class="skill-name">JavaScript</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span><span data-proj="mds">MDS Pro</span><span data-proj="csn">Casinore.io</span><span data-proj="site">this page</span></span></div>
+      <div class="skill-row" data-projs="cpt mds site ww"><span class="skill-name">JavaScript</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span><span data-proj="mds">MDS Pro</span><span data-proj="cpt">Cockpit</span><span data-proj="site">this page</span></span></div>
       <div class="skill-row" data-projs="pipe jew"><span class="skill-name">Python</span><span class="skill-where"><span data-proj="pipe">Avatar pipeline</span><span data-proj="jew">Jobsift</span></span></div>
     </div>
     <div class="skill-group reveal">
       <div class="skill-group-title">Interface</div>
-      <div class="skill-row" data-projs="rcd ww"><span class="skill-name">React</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span><span data-proj="rcd">RecodeAI</span></span></div>
+      <div class="skill-row" data-projs="cpt rcd ww"><span class="skill-name">React</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span><span data-proj="cpt">Cockpit</span><span data-proj="rcd">RecodeAI</span></span></div>
       <div class="skill-row" data-projs="rcd"><span class="skill-name">Next.js</span><span class="skill-where"><span data-proj="rcd">RecodeAI</span></span></div>
       <div class="skill-row" data-projs="ww"><span class="skill-name">Capacitor</span><span class="skill-where"><span data-proj="ww">WordWarz.io &mdash; iOS and Android</span></span></div>
       <div class="skill-row" data-projs="priv"><span class="skill-name">React Native &middot; Expo</span><span class="skill-where"><span data-proj="priv">DailyLoad &mdash; private repo</span><span data-proj="priv">Cadenz &mdash; private repo</span></span></div>
       <div class="skill-row" data-projs="rcd ww"><span class="skill-name">Tailwind CSS</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span><span data-proj="rcd">RecodeAI</span></span></div>
       <div class="skill-row" data-projs="priv ww"><span class="skill-name">Zustand</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span><span data-proj="priv">DailyLoad &mdash; private repo</span></span></div>
-      <div class="skill-row" data-projs="jm mds"><span class="skill-name">Chrome MV3</span><span class="skill-where"><span data-proj="mds">MDS Pro</span><span data-proj="jm">AI Job Matcher</span></span></div>
+      <div class="skill-row" data-projs="mds"><span class="skill-name">Chrome MV3</span><span class="skill-where"><span data-proj="mds">MDS Pro</span></span></div>
     </div>
     <div class="skill-group reveal">
       <div class="skill-group-title">Runtime &amp; testing</div>
@@ -2942,11 +2888,12 @@ footer .footer-accent { color: var(--accent); }
     </div>
     <div class="skill-group reveal">
       <div class="skill-group-title">Models &amp; pipelines</div>
+      <div class="skill-row" data-projs="cpt"><span class="skill-name">Agent orchestration</span><span class="skill-where"><span data-proj="cpt">Cockpit (Claude Code, Codex, DeepSeek)</span></span></div>
       <div class="skill-row" data-projs="mds rcd"><span class="skill-name">Claude API</span><span class="skill-where"><span data-proj="mds">MDS Pro site assistant</span><span data-proj="mds">Plain-English DB querying</span><span data-proj="rcd">RecodeAI</span></span></div>
-      <div class="skill-row" data-projs="jew jm"><span class="skill-name">OpenAI &middot; GPT-4o</span><span class="skill-where"><span data-proj="jm">AI Job Matcher</span><span data-proj="jew">Jobsift</span></span></div>
-      <div class="skill-row" data-projs="pipe"><span class="skill-name">ComfyUI &middot; Stable Diffusion</span><span class="skill-where"><span data-proj="pipe">Avatar pipeline</span><span data-proj="pipe">Style transfer</span><span data-proj="pipe">Fashion generation</span></span></div>
+      <div class="skill-row" data-projs="cpt"><span class="skill-name">MCP servers</span><span class="skill-where"><span data-proj="cpt">Cockpit (image tool for its agents)</span></span></div>
+      <div class="skill-row" data-projs="jew"><span class="skill-name">OpenAI &middot; GPT-4o</span><span class="skill-where"><span data-proj="jew">Jobsift</span></span></div>
+      <div class="skill-row" data-projs="pipe"><span class="skill-name">ComfyUI &middot; Stable Diffusion</span><span class="skill-where"><span data-proj="pipe">Avatar pipeline</span><span data-proj="pipe">Style transfer</span></span></div>
       <div class="skill-row" data-projs="pipe"><span class="skill-name">IPAdapter</span><span class="skill-where"><span data-proj="pipe">Style transfer</span></span></div>
-      <div class="skill-row" data-projs="pipe"><span class="skill-name">ControlNet</span><span class="skill-where"><span data-proj="pipe">Fashion generation</span></span></div>
       <div class="skill-row" data-projs="jew"><span class="skill-name">n8n</span><span class="skill-where"><span data-proj="jew">Jobsift</span></span></div>
     </div>
     <div class="skill-group reveal">
@@ -2956,14 +2903,12 @@ footer .footer-accent { color: var(--accent); }
       <div class="skill-row" data-projs="jew mds"><span class="skill-name">Google Sheets API &middot; Apps Script</span><span class="skill-where"><span data-proj="mds">MDS Pro</span><span data-proj="jew">Jobsift</span></span></div>
       <div class="skill-row" data-projs="mds"><span class="skill-name">ExcelJS</span><span class="skill-where"><span data-proj="mds">MDS Pro &mdash; payroll workbooks</span></span></div>
       <div class="skill-row" data-projs="priv"><span class="skill-name">Prisma</span><span class="skill-where"><span data-proj="priv">Couchproof &mdash; private repo</span></span></div>
-      <div class="skill-row" data-projs="csn"><span class="skill-name">Solana &middot; Web3</span><span class="skill-where"><span data-proj="csn">Casinore.io &mdash; web3.js, Privy wallet auth</span></span></div>
     </div>
     <div class="skill-group reveal">
       <div class="skill-group-title">Delivery</div>
       <div class="skill-row" data-projs="ww"><span class="skill-name">Docker</span><span class="skill-where"><span data-proj="ww">WordWarz.io &mdash; containerised server</span></span></div>
       <div class="skill-row" data-projs="ww"><span class="skill-name">Linux VPS &middot; Nginx</span><span class="skill-where"><span data-proj="ww">WordWarz.io</span></span></div>
       <div class="skill-row" data-projs="site ww"><span class="skill-name">Codemagic &middot; GitHub Actions</span><span class="skill-where"><span data-proj="ww">WordWarz.io &mdash; App Store and Play builds</span><span data-proj="site">this page &mdash; daily data refresh</span></span></div>
-      <div class="skill-row" data-projs="csn"><span class="skill-name">Google Cloud</span><span class="skill-where"><span data-proj="csn">Casinore.io</span></span></div>
       <div class="skill-row" data-projs="site"><span class="skill-name">Vercel</span><span class="skill-where"><span data-proj="site">this page</span></span></div>
     </div>
   </div>
@@ -2990,7 +2935,7 @@ footer .footer-accent { color: var(--accent); }
       <span>pgvector</span>
       <span>Ollama</span>
       <span>Hugging Face</span>
-      <span>MCP</span>
+      <span>ControlNet</span>
       <span>AWS</span>
       <span>Cloudflare Workers</span>
       <span>Figma</span>

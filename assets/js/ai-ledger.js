@@ -2,8 +2,8 @@
  *
  * Eight systems as rows; the open one proves itself in a drawer directly under
  * its own row, in whatever medium it actually works in. Two assistants
- * transcribe an exchange, three pipelines run their real step sequence, three
- * image systems keep the walkthrough they already had.
+ * transcribe an exchange, four pipelines (two of them agent teams) run their
+ * real step sequence, two image systems keep the walkthrough they already had.
  *
  * The rows are generated from the panels rather than written beside them, so a
  * system cannot appear in one and not the other, and adding a ninth means adding
@@ -53,6 +53,26 @@
 
   /* The real sequence each pipeline performs. */
   var LOG = {
+    /* Cockpit's own order: goal-planner.js, then agent-pipelines.js. */
+    goal: [
+      ['goal', 'describe the outcome in plain English'],
+      ['plan', 'pick the agents and their order, read-only'],
+      ['approve', 'I edit the plan, or approve it'],
+      ['run', 'each agent writes a file for the next'],
+      ['check', 'is the file there and complete, in code'],
+      ['review', 'a separate agent reads the result'],
+      ['revise', 'send it back with notes, up to a cap'],
+      ['pause', 'wait for me before anything is pushed']
+    ],
+    blog: [
+      ['research', 'save the sources, write the brief'],
+      ['write', 'draft from the brief and its sources'],
+      ['check', 'compare each claim with its saved source'],
+      ['revise', 'return it to the writer if a claim fails'],
+      ['package', 'page, metadata and release checklist'],
+      ['approve', 'I read it before it goes live'],
+      ['deploy', 'push it, then watch the build']
+    ],
     recodeai: [
       ['crawl', 'fetch the target URL, its DOM and assets'],
       ['extract', 'palette, type stack, page structure'],
@@ -61,13 +81,6 @@
       ['render', 'build the new front end'],
       ['deploy', 'push it to a live URL — Netlify API'],
       ['return', 'hand back the deployed link']
-    ],
-    matcher: [
-      ['scrape', 'read the listing off the page'],
-      ['parse', 'structure it — title, pay, stack, location'],
-      ['load', 'the resume profile'],
-      ['score', 'match the role against it — LLM'],
-      ['draft', 'a cold email, tone-controlled']
     ],
     watcher: [
       ['poll', 'Gmail — Indeed, Upwork, JobStreet'],
