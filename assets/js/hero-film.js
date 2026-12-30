@@ -624,24 +624,25 @@
   }
 
   /* Merged pull requests, from `gh search prs --author kimlj --merged` on
-     24 Sep 2026: the one scene whose figures are written here, because GitHub
+     30 Dec 2026: the one scene whose figures are written here, because GitHub
      is not reachable from this page (connect-src 'self'). It says its date. */
   var PRS = [
     { repo: 0, day: '2026-07-20', label: 'CartesianAxis: skip a redundant dispatch' },
     { repo: 0, day: '2026-07-20', label: 'Area: connectNulls across stacked series' },
     { repo: 0, day: '2026-07-20', label: 'XAxis: height="auto"' },
     { repo: 1, day: '2026-08-05', label: 'honor Retry-After on model-call retries' },
-    { repo: 0, day: '2026-09-13', label: 'docs: an XAxis height="auto" example' }
+    { repo: 0, day: '2026-09-13', label: 'docs: height="auto" example', under: true },
+    { repo: 2, day: '2026-10-27', label: 'keep every parallel tool call' }
   ];
-  var REPOS = ['recharts', 'mastra'], OSS_ASOF = '24 Sep 2026';
-  var OSS_T0 = Date.UTC(2026, 6, 1), OSS_T1 = Date.UTC(2026, 8, 30);
+  var REPOS = ['recharts', 'mastra', 'codeburn'], OSS_ASOF = '30 Dec 2026';
+  var OSS_T0 = Date.UTC(2026, 6, 1), OSS_T1 = Date.UTC(2026, 9, 31);
   function prX(day) { return st.x + st.w * (0.1 + 0.86 * (Date.parse(day) - OSS_T0) / (OSS_T1 - OSS_T0)); }
-  function laneY(r) { return st.y + st.h * (r ? 0.74 : 0.42); }
+  function laneY(r) { return st.y + st.h * [0.39, 0.6, 0.79][r]; }
   function prAt(k) { return 0.7 + k * 0.85; }
   function fLanes(i, t, o) {
-    var r = H4[i] < 0.62 ? 0 : 1, ph = frac(H1[i] + t * 0.05);
+    var r = H4[i] < 0.5 ? 0 : H4[i] < 0.75 ? 1 : 2, ph = frac(H1[i] + t * 0.05);
     o.x = st.x + st.w * (0.1 + 0.88 * ph); o.y = laneY(r) + (H2[i] - 0.5) * 7;
-    o.s = 1.3; o.a = 0.32 * smooth(ph / 0.05) * (1 - smooth((ph - 0.93) / 0.07)); o.c = r * 0.8;
+    o.s = 1.3; o.a = 0.32 * smooth(ph / 0.05) * (1 - smooth((ph - 0.93) / 0.07)); o.c = r * 0.4;
   }
 
   /* Formations, each on its own scene's clock (see SC): `at` is when it takes
@@ -1421,7 +1422,7 @@
   function drawOss(tl) {
     var a = env(tl, 0.1, 7.4, 0.5, 0.5), fs = wide ? 11 : 9, k;
     ctx.lineWidth = 1; ctx.textBaseline = 'middle';
-    for (var r = 0; r < 2; r++) {
+    for (var r = 0; r < REPOS.length; r++) {
       var y = laneY(r);
       ctx.globalAlpha = a * 0.7; ctx.strokeStyle = css(col.border);
       ctx.beginPath(); ctx.moveTo(st.x, y); ctx.lineTo(st.x + st.w, y); ctx.stroke();
@@ -1430,20 +1431,21 @@
       ctx.fillText(REPOS[r], st.x, y - fs * 1.2);
     }
     ctx.font = '400 ' + (fs - 1) + 'px ' + fontMono; ctx.fillStyle = css(col.dim);
-    ['2026-07-01', '2026-08-01', '2026-09-01'].forEach(function (d, m) {
+    ['2026-07-01', '2026-08-01', '2026-09-01', '2026-10-01'].forEach(function (d, m) {
       var x = prX(d);
       ctx.globalAlpha = a * 0.8;
-      ctx.fillText(['Jul', 'Aug', 'Sep'][m] + ' 2026', x, st.y + st.h * 0.9);
+      ctx.fillText(['Jul', 'Aug', 'Sep', 'Oct'][m] + ' 2026', x, st.y + st.h * 0.9);
       ctx.fillRect(x, st.y + st.h * 0.86, 1, 5);
     });
     var stack = {};
     for (k = 0; k < PRS.length; k++) {
       var P = PRS[k], mx = prX(P.day), my = laneY(P.repo), key = P.repo;
-      var lvl = stack[key] = (stack[key] || 0) + 1;
+      /* `under` hangs a branch below its lane, clear of an earlier day's labels */
+      var lvl = P.under ? 1 : (stack[key] = (stack[key] || 0) + 1);
       var p = clamp((tl - prAt(k)) / 0.6, 0, 1);
       if (p <= 0) continue;
       var left = mx < st.cx, h = st.h * (0.07 + 0.055 * (lvl - 1));
-      var sx = mx + (left ? 1 : -1) * st.w * 0.07, sy = my - h;
+      var sx = mx + (left ? 1 : -1) * st.w * 0.07, sy = P.under ? my + h : my - h;
       /* the branch drawn in, then the merge */
       ctx.globalAlpha = a; ctx.strokeStyle = css(col.accent); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(sx, sy);
@@ -1569,8 +1571,8 @@
     { s: 'stat', t0: 47.7, t1: 50.2, h: 'TypeScript · React · Node · Python · Postgres · Docker · Claude API' },
 
     { sc: 'oss', s: 'kick', t0: 0.2, t1: 7.0, kick: 'Open source' },
-    { sc: 'oss', s: 'big', t0: 0.4, t1: 7.0, h: 'Merged *upstream*.' },
-    { sc: 'oss', s: 'sub', t0: 1.0, t1: 7.0, h: 'recharts and mastra, 27,000+ stars each. A maintainer reviewed every one.' },
+    { sc: 'oss', s: 'big', t0: 0.4, t1: 7.0, h: '*Contributions*, merged.' },
+    { sc: 'oss', s: 'sub', t0: 1.0, t1: 7.0, h: 'recharts, mastra and codeburn, 12,000 to 30,000 stars each.' },
     { sc: 'oss', s: 'stat', t0: 1.6, t1: 7.0, f: ossStat },
 
     { s: 'kick', t0: 51.0, t1: 55.3, kick: 'Every project, built solo' },
@@ -1898,7 +1900,7 @@
     ev(9.2, 'whoosh', [0.4, 0.05, 1], 0, false, 'orch');
     /* open source: C, Bb, C into the finale's D major; a bell per merge */
     [3, 1, 3].forEach(function (ci, k) { groove('oss', k * BAR, ci, { bright: 2400 + k * 300, snare: k === 2, end: 6.9 }); });
-    PRS.forEach(function (P, k) { ev(prAt(k) + 0.6, 'bell', [[81, 84, 86, 88, 91][k], 0.05, 1.8], 0, false, 'oss'); });
+    PRS.forEach(function (P, k) { ev(prAt(k) + 0.6, 'bell', [[81, 84, 86, 88, 91, 93][k], 0.05, 1.8], 0, false, 'oss'); });
     return E;
   })();
 
