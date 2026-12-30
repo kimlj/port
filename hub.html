@@ -2304,9 +2304,9 @@ body {
 <span class="metric-note">each owns a specific job</span>
 </div>
 <div class="metric" data-series="2">
-<span class="metric-value">97.0%</span>
-<span class="metric-label">Detection recall · 7 Sep 2026</span>
-<span class="metric-note">359 / 370 planted · 7 Sep 2026</span>
+<span class="metric-value">15</span>
+<span class="metric-label">Shift and labor rules</span>
+<span class="metric-note">one n8n step, not about fifty</span>
 </div>
 </div>
 <div class="workflow-player" data-workflow="shiftops" data-beat="3" data-paused="true">
@@ -2750,7 +2750,7 @@ body {
 <dt>Problem</dt>
 <dd>Distributed shifts make missed breaks, no-shows and schedule mismatches difficult to review consistently.</dd>
 <dt>I built</dt>
-<dd>A rules-table-driven detector, severity routing and a manager review workflow, with planted anomalies to test detection.</dd>
+<dd>A rules-table-driven detector, severity routing and a manager review workflow, with fixture checks run before the rules are imported.</dd>
 <dt>Output</dt>
 <dd>An exception queue, audience-specific digests, recorded decisions and KPI dashboards.</dd>
 </dl>
@@ -2767,15 +2767,15 @@ body {
 <div class="card">
 <h3>Evidence, including the limits</h3>
 <dl class="story">
-<dt>Caught</dt>
+<dt>Tested</dt>
 <dd>
-<strong>359 of 370</strong> planted anomalies in the 45-day window, measured 7 Sep 2026. Eleven were missed.</dd>
+<strong>20 fixture checks</strong> run before the rules are imported, including shifts that are legal where that person works and must not be flagged.</dd>
 <dt>Debugged</dt>
-<dd>An open punch created unbounded duplicate overlaps. Diagnosis separated real detector errors from unlabelled valid exceptions.</dd>
+<dd>A punch with no clock-out overlapped everything after it, so one entry was blamed on a punch from three days earlier. Fixed in the rules.</dd>
 <dt>Scope</dt>
 <dd>Rules-based automation; no model decides compliance. Synthetic people and shifts, with an illustrative replay above.</dd>
 </dl>
-<p class="console-footnote">Historical benchmark, not a live KPI. A sliding window changes the result; the dated measurement keeps its denominator.</p>
+<p class="console-footnote">The labor rules are modelled for the demo, not legal advice.</p>
 </div>
 </div>
 </section>
